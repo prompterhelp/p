@@ -99,7 +99,7 @@ main{max-width:none!important;padding:0!important;margin:0!important}
 .item .rc{max-width:100%!important;margin:0 auto!important;box-shadow:none!important}
 .item .rc-sec,.item .rc-sub,.item .rc-info,.item .rc-head,.item .rc-grade,.item .rc-row{break-inside:avoid;page-break-inside:avoid}
 .item .rc-h{break-after:avoid;page-break-after:avoid}
-.bar,.acts,.day>summary,.toast,#flt{display:none!important}
+.bar,.acts,.shr,.day>summary,.toast,#flt{display:none!important}
 .day{border:0;margin:0;border-radius:0}
 .day .body{display:block!important;border:0;padding:0}
 body.p1 .day:not(.pm),body.p1 .mh{display:none!important}
@@ -139,6 +139,9 @@ main{padding:20px 16px 64px}
 .dt b{font-size:1rem;font-weight:700}
 .dt small{margin-top:3px;font-size:.84rem}
 .day[open]>summary{background:transparent}
+.shr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:var(--hov);color:var(--ac);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shr:active{transform:scale(.92)}
 .body{border-top:1px solid var(--ln);padding:6px 14px 18px;margin:0 6px}
 .acts{gap:8px;margin:12px 0 14px}
 .acts button{border:0;border-radius:99px;padding:9px 6px;background:var(--hov);font-size:.78rem}
@@ -162,12 +165,12 @@ b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.setA
 "use strict";
 var q=new URLSearchParams(location.search), t=(q.get("t")||location.search.slice(1).split("&")[0]).trim(), u=(q.get("u")||"hrqchwmbtppqitckwaqj").trim(), k=(q.get("k")||"sb_publishable_I22NCOQvWlqW5ZuM-HMOSg_yOLPetJU").trim();
 var L=/^ar/i.test(navigator.language||"")?"ar":"en";
-var X={en:{title:"Lesson Reports",none:"No reports yet",noneT:"New reports will appear here automatically.",bad:"This link is not available",badT:"Please ask your teacher for a new link.",err:"Could not load reports",errT:"Check your connection and try again.",n:function(c){return c+(c===1?" report":" reports")},all:"All",find:"Search student",nd:"No date",pr:"Print / PDF",sh:"Copy text",dl:"Image",cp:"Copied",nm:function(c){return c+(c===1?" report":" reports")}},
-ar:{title:"تقارير الدروس",none:"لا توجد تقارير بعد",noneT:"ستظهر التقارير الجديدة هنا تلقائيا.",bad:"هذا الرابط غير متاح",badT:"يرجى طلب رابط جديد من المعلم.",err:"تعذر تحميل التقارير",errT:"تحقق من الاتصال وحاول مرة أخرى.",n:function(c){return c+" تقرير"},all:"الكل",find:"ابحث عن طالب",nd:"بدون تاريخ",pr:"طباعة / PDF",sh:"نسخ النص",dl:"صورة",cp:"تم النسخ",nm:function(c){return c+" تقرير"}}};
+var X={en:{title:"Lesson Reports",none:"No reports yet",noneT:"New reports will appear here automatically.",bad:"This link is not available",badT:"Please ask your teacher for a new link.",err:"Could not load reports",errT:"Check your connection and try again.",n:function(c){return c+(c===1?" report":" reports")},all:"All",find:"Search student",nd:"No date",pr:"Print / PDF",sh:"Copy text",dl:"Image",sn:"Share",cp:"Copied",nm:function(c){return c+(c===1?" report":" reports")}},
+ar:{title:"تقارير الدروس",none:"لا توجد تقارير بعد",noneT:"ستظهر التقارير الجديدة هنا تلقائيا.",bad:"هذا الرابط غير متاح",badT:"يرجى طلب رابط جديد من المعلم.",err:"تعذر تحميل التقارير",errT:"تحقق من الاتصال وحاول مرة أخرى.",n:function(c){return c+" تقرير"},all:"الكل",find:"ابحث عن طالب",nd:"بدون تاريخ",pr:"طباعة / PDF",sh:"نسخ النص",dl:"صورة",sn:"مشاركة",cp:"تم النسخ",nm:function(c){return c+" تقرير"}}};
 var S=X[L], out=document.getElementById("out"), last="";
 document.documentElement.lang=L; document.documentElement.dir=L==="ar"?"rtl":"ltr"; document.title=S.title; document.getElementById("who").textContent=S.title;
 var openD={}, curStudent="";
-var IC={p:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',s:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',d:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>'};
+var IC={p:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',s:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',n:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg>',d:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>'};
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 function dayLabel(d){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||""); if(!m) return d||"—"; try{ return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString(L==="ar"?"ar":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}); }catch(e){ return m[3]+"/"+m[2]+"/"+m[1]; } }
 function subjOf(html){ var t=document.createElement("div"); t.innerHTML=html; var b=t.querySelectorAll(".rc-info b"); return b[3]?b[3].textContent:""; }
@@ -182,9 +185,13 @@ function repText(rc){
 function toast(m){ var d=document.createElement("div"); d.className="toast"; d.textContent=m; document.body.appendChild(d); setTimeout(function(){ d.remove(); },1800); }
 function dayEl(sec){ return sec.closest(".day"); }
 function doPrint(day){ document.body.classList.add("p1"); day.classList.add("pm"); var done=function(){ document.body.classList.remove("p1"); day.classList.remove("pm"); window.removeEventListener("afterprint",done); }; window.addEventListener("afterprint",done); setTimeout(function(){ window.print(); },50); }
+function shTxt(day){
+  var ttl=(day.getAttribute("data-st")||curStudent)+" - "+day.getAttribute("data-label");
+  return {ttl:ttl,txt:ttl+"\n\n"+[].map.call(day.querySelectorAll(".item"),function(it){ return it.getAttribute("data-tx")||repText(it.querySelector(".rc")||it); }).join("\n\n-----\n\n")};
+}
+function doNative(day){ var o=shTxt(day); if(navigator.share){ navigator.share({title:o.ttl,text:o.txt}).catch(function(){}); } else doShare(day); }
 function doShare(day){
-  var ttl=(day.getAttribute("data-st")||curStudent)+" - "+day.getAttribute("data-label"),
-  txt=ttl+"\n\n"+[].map.call(day.querySelectorAll(".item"),function(it){ return it.getAttribute("data-tx")||repText(it.querySelector(".rc")||it); }).join("\n\n-----\n\n");
+  var txt=shTxt(day).txt;
   var fb=function(){ var t=document.createElement("textarea"); t.value=txt; t.style.cssText="position:fixed;opacity:0;top:0"; document.body.appendChild(t); t.select(); try{ document.execCommand("copy"); toast(S.cp); }catch(e){} t.remove(); };
   if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(txt).then(function(){ toast(S.cp); },fb); else fb();
 }
@@ -255,8 +262,9 @@ function render(reps){
   order.forEach(function(k){
     var mk=monOf(g[k][0]); if(mk!==lastM){ lastM=mk; var h=document.createElement("div"); h.className="mh"; h.innerHTML="<b>"+esc(monLabel(mk))+"</b><span>"+esc(S.n(mc[mk]))+"</span>"; out.appendChild(h); }
     var rs=g[k], lab=dayLabel(k.split("|")[0]), sj=subjOf(rs[0].data.html), d=document.createElement("details"); d.className="day"; d.setAttribute("data-key",k); d.setAttribute("data-st",stuOf(rs[0])); d.setAttribute("data-label",lab); if(openD[k]) d.open=true;
-    d.innerHTML="<summary>"+tile(k)+"<div class=\"dt\"><b>"+esc(multi?stuOf(rs[0]):lab)+"</b><small>"+esc((multi?wd(k)+(sj?" · ":""):"")+sj)+"</small></div>"+(rs.length>1?"<span class=\"cn\">"+esc(S.nm(rs.length))+"</span>":"")+"<i class=\"chev\"></i></summary><div class=\"body\"><div class=\"acts\"><button type=\"button\" data-a=\"p\">"+IC.p+S.pr+"</button><button type=\"button\" data-a=\"s\">"+IC.s+S.sh+"</button><button type=\"button\" data-a=\"d\">"+IC.d+S.dl+"</button></div></div>";
+    d.innerHTML="<summary>"+tile(k)+"<div class=\"dt\"><b>"+esc(multi?stuOf(rs[0]):lab)+"</b><small>"+esc((multi?wd(k)+(sj?" · ":""):"")+sj)+"</small></div>"+(rs.length>1?"<span class=\"cn\">"+esc(S.nm(rs.length))+"</span>":"")+"<button type=\"button\" class=\"shr\" aria-label=\""+esc(S.sn)+"\">"+IC.n+"</button><i class=\"chev\"></i></summary><div class=\"body\"><div class=\"acts\"><button type=\"button\" data-a=\"p\">"+IC.p+S.pr+"</button><button type=\"button\" data-a=\"s\">"+IC.s+S.sh+"</button><button type=\"button\" data-a=\"d\">"+IC.d+S.dl+"</button></div></div>";
     var body=d.querySelector(".body"); rs.forEach(function(r){ var it=document.createElement("div"); it.className="item"; it.innerHTML=r.data.html; it.setAttribute("data-tx",r.data.text||""); body.appendChild(it); });
+    d.querySelector(".shr").addEventListener("click",function(e){ e.preventDefault(); e.stopPropagation(); doNative(d); });
     d.addEventListener("toggle",function(){ openD[k]=d.open; });
     d.querySelector(".acts").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; var a=b.getAttribute("data-a"); if(a==="p") doPrint(d); else if(a==="s") doShare(d); else doDownload(d,b); });
     out.appendChild(d);
